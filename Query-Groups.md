@@ -7,10 +7,10 @@ This module contains the most basic analysis and serves as a foundation for othe
 One of the main focuses of this module is to classify queries into **Query Groups**(abbreviated **QG**). The following list contains all identified query groups and their descriptions. It should be noted that these classifications only care about what can be figured out about the query by looking at the mysql_query call directly. Other modules perform more detailed analysis.
 
 ####QG1
-All queries in Query Group 1 are completely static SQL. For example: ````mysql_query("SELECT termid, title FROM terms)````
+All queries in Query Group 1 are completely static SQL. For example: ````mysql_query("SELECT termid, title FROM terms")````
 ####QG2
 Query Group 2 contains queries that are a mixture of static SQL and PHP variables, function calls, etc. For example: 
-````mysql_query("DELETE FROM students WHERE studentid = $studentid LIMIT 1)````
+````mysql_query("DELETE FROM students WHERE studentid = $studentid LIMIT 1")````
 ####QG3
 Query Group 3 contains all cases where the entire query is contained in a variable. For example: ```` mysql_query($query)````
 ####QG4
