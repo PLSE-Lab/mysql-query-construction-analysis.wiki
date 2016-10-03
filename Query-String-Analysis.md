@@ -1,2 +1,27 @@
-#QueryStringAnalysis.rsc
+##QueryStringAnalysis.rsc
+
+This module analyzes query strings (parameter to mysql_query call). **Query Construction Patterns** are identified and the collection of all mysql_query calls are analyzed based on these patters.
+
+***
+###Query Construction Patterns
+***
+
+The following list contains all query construction pattern classifications and descriptions and examples of each pattern.
+####QCP0
+
+Query Construction Pattern 0 represents a query that either is not classified by any pattern, or requires further analysis to classify. Prior to referencing the control flow graphs, all queries except those in QG1 (completely static SQL string) are classified as QCP0. After all control flow analysis is complete, only queries that matched no other QCP remain classified as QCP0. 
+
+####QCP1
+
+Query Construction Pattern 1 includes all queries in Query Group 1 (completely static SQL string). These are classified prior to control flow graph analysis since they do not require it.  
+**Example:**  
+````mysql_query("SELECT termid, title FROM terms)````
+
+####QCP2
+
+Query Construction Pattern 2 includes cases where multiple snippets of static SQL are concatenated together.  
+**Example:**  
+````$q  = "SELECT * FROM Faq WHERE parent_id = 0 AND publish = 'y' ";````  
+````$q .= "ORDER BY list_order";````  
+````$result0 = mysql_query ($q, $dbLink);````
 
