@@ -1,0 +1,2 @@
+#QueryStringAnalysis.rsc
+
