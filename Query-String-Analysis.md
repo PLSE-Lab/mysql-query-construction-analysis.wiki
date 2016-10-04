@@ -22,7 +22,7 @@ Query Construction Pattern 1 includes all queries in Query Group 1 (completely s
 Query Construction Pattern 2 includes cases where the parameter to the mysql_query call is a variable, and that variable is directly assigned a complete SQL string.  
 
 **Example:**  
-````$q = "SELECT id FROM Faq WHERE parent_id = 0 ORDER BY id";````
+````$q = "SELECT id FROM Faq WHERE parent_id = 0 ORDER BY id";````  
 ````$result0 = mysql_query ($q, $dbLink);````  
 
 ####QCP3
