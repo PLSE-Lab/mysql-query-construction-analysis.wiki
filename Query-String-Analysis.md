@@ -19,7 +19,16 @@ Query Construction Pattern 1 includes all queries in Query Group 1 (completely s
 
 ####QCP2
 
-Query Construction Pattern 2 includes cases where multiple snippets of static SQL are concatenated together.  
+Query Construction Pattern 2 includes cases where the parameter to the mysql_query call is a variable, and that variable is directly assigned a complete SQL string.  
+
+**Example:**  
+````$q = "SELECT id FROM Faq WHERE parent_id = 0 ORDER BY id";````
+````$result0 = mysql_query ($q, $dbLink);````  
+
+####QCP3
+
+Query Construction Pattern 3 is classified as cases where the parameter to the mysql_query call is a variable, and the SQL string contained in that variable is built through a series of string concatenations of static SQL with no additional php variables, if statements, etc.  
+
 **Example:**  
 ````$q  = "SELECT * FROM Faq WHERE parent_id = 0 AND publish = 'y' ";````  
 ````$q .= "ORDER BY list_order";````  
