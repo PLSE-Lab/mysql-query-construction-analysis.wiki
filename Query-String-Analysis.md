@@ -14,23 +14,43 @@ Query Construction Pattern 0 represents a query that either is not classified by
 ####QCP1
 
 Query Construction Pattern 1 includes all queries in Query Group 1 (completely static SQL string). These are classified prior to control flow graph analysis since they do not require it.  
+
 **Example:**  
-````mysql_query("SELECT termid, title FROM terms)````
+```php
+mysql_query("SELECT termid, title FROM terms)
+```
 
 ####QCP2
 
 Query Construction Pattern 2 includes cases where the parameter to the mysql_query call is a variable, and that variable is directly assigned a complete SQL string.  
 
 **Example:**  
-````$q = "SELECT id FROM Faq WHERE parent_id = 0 ORDER BY id";````  
-````$result0 = mysql_query ($q, $dbLink);````  
+```php
+$q = "SELECT id FROM Faq WHERE parent_id = 0 ORDER BY id"; 
+$result0 = mysql_query ($q, $dbLink);
+```  
 
 ####QCP3
 
-Query Construction Pattern 3 is classified as cases where the parameter to the mysql_query call is a variable, and the SQL string contained in that variable is built through a series of string concatenations of static SQL with no additional php variables, if statements, etc.  
+Query Construction Pattern 3 is classified as cases where the parameter to the mysql_query call is a variable, and the SQL string contained in that variable is built through a series of string concatenations of static SQL and no assignments are distributed over control flow structures.  
 
 **Example:**  
-````$q  = "SELECT * FROM Faq WHERE parent_id = 0 AND publish = 'y' ";````  
-````$q .= "ORDER BY list_order";````  
-````$result0 = mysql_query ($q, $dbLink);````
+```php
+$q  = "SELECT * FROM Faq WHERE parent_id = 0 AND publish = 'y' ";
+$q .= "ORDER BY list_order";
+$result0 = mysql_query ($q, $dbLink);
+```
+
+####QCP4
+
+Query Construction Pattern 4 is similar to QCP3, however the consecutive assignments are distributed over control flow structures.  
+
+**Example:**  
+```php
+if ($_POST["id"] == "")````  
+    $query = "INSERT INTO students(fname, lname) VALUES(’$_POST[’fname’]’,’$_POST[’lname’]’)";
+else
+    $query = "UPDATE students SET fname = ’$_POST[’fname’]’, lname = ’$_POST[’lname’]’ where studentid = $_POST["id"]";
+$res = mysql_query($query);
+```
 
