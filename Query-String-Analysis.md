@@ -56,7 +56,7 @@ $result0 = mysql_query ($q, $dbLink);
 
 ####QCP5
 
-Query Construction Pattern 5, includes cases where the parameter to mysql_query is a variable, and that variable has multiple assignments distributed over control flow structures.  
+Query Construction Pattern 5, includes cases where the parameter to mysql_query is a variable, and that variable can take on multiple possible queries distributed over control flow structures.  
 **Example:**  
 ```php
 if ($_POST["id"] == "")
