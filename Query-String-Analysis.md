@@ -17,7 +17,7 @@ Query Construction Pattern 1 includes all queries in Query Group 1 (completely s
 
 **Example:**  
 ```php
-mysql_query("SELECT termid, title FROM terms)
+$query = mysql_query("SELECT termid, title FROM terms);
 ```
 
 ####QCP2
@@ -31,9 +31,14 @@ $result0 = mysql_query ($q, $dbLink);
 ```  
 ####QCP3
 
-Query Construction Pattern 3 is similar to QCP2 in that the variable parameter to mysql_query has a single assignment, but in this case the SQL string contains concatenated or encapsed PHP variables, function/method calls, etc.  
+Query Construction Pattern 3 includes cases where either  
+1. The parameter to the mysql_query call is a query string in Query Group 2  
+2. The paremeter to the mysql_query call is a variable that is directly assigned a query string in Query Group 2.
 
-**Example**  
+**Examples**
+```php
+$query = mysql_query("SELECT title FROM semesters WHERE semesterid = $_POST[semester]");
+```  
 ```php
 $q = "SELECT * FROM Faq WHERE parent_id = $id";
 $result = mysql_query ($q, $dbLink);
