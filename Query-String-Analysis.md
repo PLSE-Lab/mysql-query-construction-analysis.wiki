@@ -31,7 +31,7 @@ $result0 = mysql_query ($q, $dbLink);
 ```  
 ####QCP3
 
-Query Construction Pattern 3 is similar to QCP2 in that the variable parameter to mysql_query has a single assignment, but in this case the SQL string assigned contains concatenated or encapsed PHP variables, function/method calls, etc.  
+Query Construction Pattern 3 is similar to QCP2 in that the variable parameter to mysql_query has a single assignment, but in this case the SQL string contains concatenated or encapsed PHP variables, function/method calls, etc.  
 
 **Example**  
 ```php
