@@ -29,10 +29,18 @@ Query Construction Pattern 2 includes cases where the parameter to the mysql_que
 $q = "SELECT id FROM Faq WHERE parent_id = 0 ORDER BY id"; 
 $result0 = mysql_query ($q, $dbLink);
 ```  
-
 ####QCP3
 
-Query Construction Pattern 3 is classified as cases where the parameter to the mysql_query call is a variable, and the SQL string contained in that variable is built through a series of string concatenations of static SQL and no assignments are distributed over control flow structures.  
+Query Construction Pattern 3 is similar to QCP2 in that the variable parameter to mysql_query has a single assignment, but in this case the SQL string assigned contains concatenated or encapsed PHP variables, function/method calls, etc.  
+
+**Example**  
+```php
+$q = "SELECT * FROM Faq WHERE parent_id = $id";
+$result = mysql_query ($q, $dbLink);
+```
+####QCP4
+
+Query Construction Pattern 4 is classified as cases where the parameter to the mysql_query call is a variable, and the SQL string contained in that variable is built through a series of assignments and no assignments are distributed over control flow structures.  
 
 **Example:**  
 ```php
@@ -41,16 +49,17 @@ $q .= "ORDER BY list_order";
 $result0 = mysql_query ($q, $dbLink);
 ```
 
-####QCP4
+####QCP5
 
-Query Construction Pattern 4 is similar to QCP3, however the consecutive assignments are distributed over control flow structures.  
-
+Query Construction Pattern 5, includes cases where the parameter to mysql_query is a variable, and that variable has multiple assignments distributed over control flow structures.  
 **Example:**  
 ```php
-if ($_POST["id"] == "")````  
+if ($_POST["id"] == "")
     $query = "INSERT INTO students(fname, lname) VALUES(’$_POST[’fname’]’,’$_POST[’lname’]’)";
 else
     $query = "UPDATE students SET fname = ’$_POST[’fname’]’, lname = ’$_POST[’lname’]’ where studentid = $_POST["id"]";
 $res = mysql_query($query);
 ```
+
+
 
