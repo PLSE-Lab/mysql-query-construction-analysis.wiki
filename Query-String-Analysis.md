@@ -29,9 +29,21 @@ Query Construction Pattern 2 includes cases where the parameter to the mysql_que
 $q = "SELECT id FROM Faq WHERE parent_id = 0 ORDER BY id"; 
 $result0 = mysql_query ($q, $dbLink);
 ```  
+
 ####QCP3
 
-Query Construction Pattern 3 includes cases where either  
+Query Construction Pattern 3 is classified as cases where the parameter to the mysql_query call is a variable, and the SQL string contained in that variable is built through a series of assignments and no assignments are distributed over control flow structures.  
+
+**Example:**  
+```php
+$q  = "SELECT * FROM Faq WHERE parent_id = 0 AND publish = 'y' ";
+$q .= "ORDER BY list_order";
+$result0 = mysql_query ($q, $dbLink);
+```
+
+####QCP4
+
+Query Construction Pattern 4 includes cases where either  
 1. The parameter to the mysql_query call is a query string in Query Group 2  
 2. The paremeter to the mysql_query call is a variable that is directly assigned a query string in Query Group 2.
 
@@ -42,16 +54,6 @@ $query = mysql_query("SELECT title FROM semesters WHERE semesterid = $_POST[seme
 ```php
 $q = "SELECT * FROM Faq WHERE parent_id = $id";
 $result = mysql_query ($q, $dbLink);
-```
-####QCP4
-
-Query Construction Pattern 4 is classified as cases where the parameter to the mysql_query call is a variable, and the SQL string contained in that variable is built through a series of assignments and no assignments are distributed over control flow structures.  
-
-**Example:**  
-```php
-$q  = "SELECT * FROM Faq WHERE parent_id = 0 AND publish = 'y' ";
-$q .= "ORDER BY list_order";
-$result0 = mysql_query ($q, $dbLink);
 ```
 
 ####QCP5
