@@ -7,7 +7,7 @@ This module analyzes query strings (parameter to mysql_query call). **Query Cons
 ***
 
 The following list contains all query construction pattern classifications and descriptions and examples of each pattern.
-####QCP0
+####QCP0(Unclassified Query)
 
 Query Construction Pattern 0 represents a query that either is not classified by any pattern, or requires further analysis to classify. Prior to referencing the control flow graphs, all queries except those in QG1 (completely static SQL string) are classified as QCP0. After all control flow analysis is complete, only queries that matched no other QCP remain classified as QCP0. 
 
