@@ -13,26 +13,22 @@ Query Construction Pattern 0 represents a query that either is not classified by
 
 ####QCP1
 
-Query Construction Pattern 1 includes all queries in Query Group 1 (completely static SQL string). These are classified prior to control flow graph analysis since they do not require it.  
+Query Construction Pattern 1 includes 
+1. all queries in Query Group 1 (completely static SQL string)
+2. the parameter to the mysql_query call is a variable, and that variable is directly assigned a complete SQL string.  
 
-**Example:**  
+**Examples**  
 ```php
 $query = mysql_query("SELECT termid, title FROM terms);
-```
-
-####QCP2
-
-Query Construction Pattern 2 includes cases where the parameter to the mysql_query call is a variable, and that variable is directly assigned a complete SQL string.  
-
-**Example:**  
+``` 
 ```php
 $q = "SELECT id FROM Faq WHERE parent_id = 0 ORDER BY id"; 
 $result0 = mysql_query ($q, $dbLink);
 ```  
 
-####QCP3
+####QCP2
 
-Query Construction Pattern 3 is classified as cases where the parameter to the mysql_query call is a variable, and the SQL string contained in that variable is built through a series of assignments and no assignments are distributed over control flow structures.  
+Query Construction Pattern 2 is classified as cases where the parameter to the mysql_query call is a variable, and the SQL string contained in that variable is built through a series of assignments and no assignments are distributed over control flow structures.  
 
 **Example:**  
 ```php
@@ -40,9 +36,9 @@ $q  = "SELECT * FROM Faq WHERE parent_id = 0 AND publish = 'y' ";
 $q .= "ORDER BY list_order";
 $result0 = mysql_query ($q, $dbLink);
 ```
-####QCP4
+####QCP3
 
-Query Construction Pattern 4, includes cases where the parameter to mysql_query is a variable, and that variable can take on multiple possible queries distributed over control flow structures.  
+Query Construction Pattern 3, includes cases where the parameter to mysql_query is a variable, and that variable can take on multiple possible queries distributed over control flow structures.  
 **Example:**  
 ```php
 if ($_POST["id"] == "")
@@ -52,9 +48,9 @@ else
 $res = mysql_query($query);
 ```
 
-####QCP5
+####QCP4
 
-Query Construction Pattern 5 includes cases where either  
+Query Construction Pattern 4 includes cases where either  
 1. The parameter to the mysql_query call is a query string in Query Group 2  
 2. The paremeter to the mysql_query call is a variable that is directly assigned a query string in Query Group 2.
 
