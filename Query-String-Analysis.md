@@ -13,8 +13,8 @@ Query Construction Pattern 0 represents a query that either is not classified by
 
 ####QCP1
 
-Query Construction Pattern 1 includes 
-1. all queries in Query Group 1 (completely static SQL string)
+Query Construction Pattern 1 includes  
+1. all queries in Query Group 1 (completely static SQL string)  
 2. the parameter to the mysql_query call is a variable, and that variable is directly assigned a complete SQL string.  
 
 **Examples**  
